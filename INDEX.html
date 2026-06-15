@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exit Interview — Wedding Organizer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blush:    #C9A49A;
+    --gold:     #B08B57;
+    --sage:     #7A8C76;
+    --ink:      #2C2825;
+    --warm-off: #FAF7F4;
+    --parchment:#F2EDE6;
+    --rule:     #DDD5C8;
+    --text-muted: #7A7067;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    background: var(--warm-off);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    color: var(--warm-off);
+    padding: 52px 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(176,139,87,.25);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,164,154,.18);
+  }
+  .header-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: .01em;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--blush);
+  }
+  .header-sub {
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(250,247,244,.6);
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  /* ── ORNAMENT ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 48px;
+    background: var(--parchment);
+    border-bottom: 1px solid var(--rule);
+  }
+  .ornament-line { flex: 1; height: 1px; background: var(--gold); opacity: .4; }
+  .ornament-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold);
+    opacity: .7;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 44px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: .08em;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ── FIELD GROUPS ── */
+  .fields-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .fields-row.three { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 560px) {
+    .fields-row, .fields-row.three { grid-template-columns: 1fr; }
+  }
+
+  /* ── FIELD ── */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .field label .req { color: var(--blush); margin-left: 2px; }
+  .field input,
+  .field select,
+  .field textarea {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink);
+    transition: border-color .2s;
+    outline: none;
+    width: 100%;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--gold);
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 88px;
+    line-height: 1.6;
+  }
+  .field select { cursor: pointer; }
+
+  /* ── RATING ── */
+  .rating-grid {
+    display: grid;
+    gap: 12px;
+  }
+  .rating-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  .rating-label {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .rating-label small {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .stars {
+    display: flex;
+    gap: 4px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  .stars input { display: none; }
+  .stars label {
+    font-size: 20px;
+    color: var(--rule);
+    cursor: pointer;
+    transition: color .15s;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 300;
+  }
+  .stars input:checked ~ label,
+  .stars label:hover,
+  .stars label:hover ~ label {
+    color: var(--gold);
+  }
+
+  /* ── RADIO / CHECKBOX ── */
+  .radio-group, .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .radio-group label, .check-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+    transition: border-color .15s, background .15s;
+  }
+  .radio-group label:hover, .check-group label:hover {
+    border-color: var(--gold);
+  }
+  .radio-group input:checked + span,
+  .check-group input:checked + span {
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .radio-group label:has(input:checked),
+  .check-group label:has(input:checked) {
+    border-color: var(--gold);
+    background: #FBF7F1;
+  }
+  .radio-group input, .check-group input { display: none; }
+
+  /* ── SCALE ── */
+  .scale-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+  .scale-q {
+    flex: 1;
+    font-size: 13px;
+  }
+  .scale-inputs {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .scale-inputs input[type=radio] { display: none; }
+  .scale-inputs label {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: var(--text-muted);
+    transition: all .15s;
+  }
+  .scale-inputs label:hover { border-color: var(--gold); color: var(--gold); }
+  .scale-inputs input:checked + label {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #fff;
+  }
+  .scale-legend {
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+    margin-bottom: 10px;
+  }
+  .scale-legend span { font-size: 10px; color: var(--text-muted); letter-spacing: .05em; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 20px;
+  }
+  .divider span { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--sage); opacity: .6; }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+
+  /* ── NOTE CARD ── */
+  .note {
+    background: #FBF7F1;
+    border-left: 3px solid var(--blush);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: 0 3px 3px 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── SUBMIT ── */
+  .submit-wrap {
+    text-align: center;
+    padding-top: 16px;
+  }
+  .btn-submit {
+    background: var(--ink);
+    color: var(--warm-off);
+    border: none;
+    padding: 16px 48px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background .2s;
+  }
+  .btn-submit:hover { background: var(--gold); }
+  .submit-note {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ── PRINT ── */
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px solid var(--rule);
+    padding: 8px 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    transition: border-color .2s;
+  }
+  .print-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  @media print {
+    .print-btn, .btn-submit { display: none; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ── SUCCESS ── */
+  #success-msg {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+  }
+  #success-msg .ico { font-size: 40px; margin-bottom: 16px; }
+  #success-msg h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300;
+  }
+  #success-msg p { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">Formulir Wajib · HR & People</div>
+  <h1>Exit <em>Interview</em><br>Karyawan Resign</h1>
+  <div class="header-sub">Pendapat Anda sangat berarti bagi kami. Jawablah dengan jujur — semua respons dijaga kerahasiaannya dan digunakan semata-mata untuk meningkatkan pengalaman kerja.</div>
+</div>
+
+<div class="ornament">
+  <div class="ornament-line"></div>
+  <div class="ornament-mark">✦</div>
+  <div class="ornament-line"></div>
+</div>
+
+<div class="page">
+
+  <button class="print-btn" onclick="window.print()">⬡ Cetak / Simpan PDF</button>
+
+  <form id="exit-form" onsubmit="handleSubmit(event)">
+
+    <!-- ────────────────────────────────────── -->
+    <!-- SECTION A · DATA DIRI -->
+    <!-- ────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">A</span>
+        <span class="section-title">Data Diri Karyawan</span>
+      </div>
+
+      <div class="fields-row">
+        <div class="field">
+          <label>Nama Lengkap <span class="req">*</span></label>
+          <input type="text" name="nama" placeholder="Nama sesuai kontrak" required>
+        </div>
+        <div class="field">
+          <label>ID / NIK Karyawan</label>
+          <input type="text" name="nik" placeholder="Contoh: EMP-2021-045">
+        </div>
+      </div>
+
+      <div class="fields-row">
+        <div class="field">
+          <label>Jabatan / Posisi <span class="req">*</span></label>
+          <input type="text" name="jabatan" placeholder="Contoh: Wedding Planner">
+        </div>
+        <div class="field">
+          <label>Divisi / Departemen <span class="req">*</span></label>
+          <select name="divisi">
+            <option value="">— Pilih divisi —</option>
+            <option>ADMIN</option>
+            <option>LEADER ADMIN</option>
+            <option>SPV</option>
+            <option>EDITING</option>
+            <option>FOTOGRAFER</option>
+            <option>MARKETING</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fields-row three">
+        <div class="field">
+          <label>Tanggal Bergabung <span class="req">*</span></label>
+          <input type="date" name="tgl_masuk" required>
+        </div>
+        <div class="field">
+          <label>Tanggal Terakhir Bekerja <span class="req">*</span></label>
+          <input type="date" name="tgl_keluar" required>
+        </div>
+        <div class="field">
+          <label>Atasan Langsung</label>
+          <input type="text" name="atasan" placeholder="Nama manajer / supervisor">
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────────── -->
+    <!-- SECTION B · ALASAN RESIGN -->
+    <!-- ────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">B</span>
+        <span class="section-title">Alasan Meninggalkan Perusahaan</span>
+      </div>
+      <p class="section-desc">Anda dapat memilih lebih dari satu alasan.</p>
+
+      <div class="check-group" style="margin-bottom:18px;">
+        <label><input type="checkbox" name="alasan" value="gaji"><span>💰 Gaji / Kompensasi</span></label>
+        <label><input type="checkbox" name="alasan" value="jenjang"><span>📈 Jenjang Karier</span></label>
+        <label><input type="checkbox" name="alasan" value="pekerjaan_baru"><span>🏢 Pekerjaan Baru</span></label>
+        <label><input type="checkbox" name="alasan" value="keluarga"><span>🏠 Alasan Keluarga / Pribadi</span></label>
+        <label><input type="checkbox" name="alasan" value="lokasi"><span>📍 Lokasi / Jarak Tempuh</span></label>
+        <label><input type="checkbox" name="alasan" value="lingkungan"><span>🤝 Lingkungan Kerja</span></label>
+        <label><input type="checkbox" name="alasan" value="manajemen"><span>👤 Hubungan dengan Atasan</span></label>
+        <label><input type="checkbox" name="alasan" value="worklife"><span>⚖️ Work-Life Balance</span></label>
+        <label><input type="checkbox" name="alasan" value="stress"><span>😓 Beban Kerja Berlebih</span></label>
+        <label><input type="checkbox" name="alasan" value="melanjutkan_studi"><span>🎓 Melanjutkan Studi</span></label>
+        <label><input type="checkbox" name="alasan" value="kesehatan"><span>🏥 Alasan Kesehatan</span></label>
+        <label><input type="checkbox" name="alasan" value="kontrak"><span>📄 Kontrak Berakhir</span></label>
+        <label><input type="checkbox" name="alasan" value="lainnya"><span>• Lainnya</span></label>
+      </div>
+
+      <div class="field">
+        <label>Ceritakan lebih detail alasan Anda <span class="req">*</span></label>
+        <textarea name="alasan_detail" placeholder="Jelaskan situasi yang menjadi pertimbangan utama Anda untuk resign..." required></textarea>
+      </div>
+
+      <div class="divider"><span>✦</span></div>
+
+      <div class="field">
+        <label>Apakah ada tawaran pekerjaan baru?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="tawaran_baru"><span>Ya, sudah ada tawaran pasti</span></label>
+          <label><input type="radio" name="tawaran_baru"><span>Masih dalam proses</span></label>
+          <label><input type="radio" name="tawaran_baru"><span>Tidak</span></label>
+          <label><input type="radio" name="tawaran_baru"><span>Prefer tidak menjawab</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────────── -->
+    <!-- SECTION C · KEPUASAN KERJA -->
+    <!-- ────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">C</span>
+        <span class="section-title">Kepuasan Selama Bekerja</span>
+      </div>
+      <p class="section-desc">Beri rating 1–5 bintang untuk setiap aspek di bawah ini (1 = sangat tidak puas, 5 = sangat puas).</p>
+
+      <div class="rating-grid">
+        <div class="rating-item">
+          <div class="rating-label">Gaji & Tunjangan<small>Kesesuaian kompensasi dengan pekerjaan dan ekspektasi</small></div>
+          <div class="stars">
+            <input type="radio" id="r1-5" name="r-gaji" value="5"><label for="r1-5">★</label>
+            <input type="radio" id="r1-4" name="r-gaji" value="4"><label for="r1-4">★</label>
+            <input type="radio" id="r1-3" name="r-gaji" value="3"><label for="r1-3">★</label>
+            <input type="radio" id="r1-2" name="r-gaji" value="2"><label for="r1-2">★</label>
+            <input type="radio" id="r1-1" name="r-gaji" value="1"><label for="r1-1">★</label>
+          </div>
+        </div>
+        <div class="rating-item">
+          <div class="rating-label">Lingkungan & Budaya Kerja<small>Suasana, kolaborasi antar tim, dan nilai perusahaan</small></div>
+          <div class="stars">
+            <input type="radio" id="r2-5" name="r-budaya" value="5"><label for="r2-5">★</label>
+            <input type="radio" id="r2-4" name="r-budaya" value="4"><label for="r2-4">★</label>
+            <input type="radio" id="r2-3" name="r-budaya" value="3"><label for="r2-3">★</label>
+            <input type="radio" id="r2-2" name="r-budaya" value="2"><label for="r2-2">★</label>
+            <input type="radio" id="r2-1" name="r-budaya" value="1"><label for="r2-1">★</label>
+          </div>
+        </div>
+        <div class="rating-item">
+          <div class="rating-label">Kepemimpinan & Manajemen<small>Dukungan atasan, komunikasi, dan kejelasan arahan</small></div>
+          <div class="stars">
+            <input type="radio" id="r3-5" name="r-mgmt" value="5"><label for="r3-5">★</label>
+            <input type="radio" id="r3-4" name="r-mgmt" value="4"><label for="r3-4">★</label>
+            <input type="radio" id="r3-3" name="r-mgmt" value="3"><label for="r3-3">★</label>
+            <input type="radio" id="r3-2" name="r-mgmt" value="2"><label for="r3-2">★</label>
+            <input type="radio" id="r3-1" name="r-mgmt" value="1"><label for="r3-1">★</label>
+          </div>
+        </div>
+        <div class="rating-item">
+          <div class="rating-label">Beban & Volume Pekerjaan<small>Kesesuaian beban kerja, jam kerja, dan workload event</small></div>
+          <div class="stars">
+            <input type="radio" id="r4-5" name="r-beban" value="5"><label for="r4-5">★</label>
+            <input type="radio" id="r4-4" name="r-beban" value="4"><label for="r4-4">★</label>
+            <input type="radio" id="r4-3" name="r-beban" value="3"><label for="r4-3">★</label>
+            <input type="radio" id="r4-2" name="r-beban" value="2"><label for="r4-2">★</label>
+            <input type="radio" id="r4-1" name="r-beban" value="1"><label for="r4-1">★</label>
+          </div>
+        </div>
+        <div class="rating-item">
+          <div class="rating-label">Pengembangan & Pelatihan<small>Kesempatan belajar, pelatihan, dan pertumbuhan profesional</small></div>
+          <div class="stars">
+            <input type="radio" id="r5-5" name="r-develop" value="5"><label for="r5-5">★</label>
+            <input type="radio" id="r5-4" name="r-develop" value="4"><label for="r5-4">★</label>
+            <input type="radio" id="r5-3" name="r-develop" value="3"><label for="r5-3">★</label>
+            <input type="radio" id="r5-2" name="r-develop" value="2"><label for="r5-2">★</label>
+            <input type="radio" id="r5-1" name="r-develop" value="1"><label for="r5-1">★</label>
+          </div>
+        </div>
+        <div class="rating-item">
+          <div class="rating-label">Fasilitas & Sarana Kerja<small>Peralatan, sistem operasional, tools event management</small></div>
+          <div class="stars">
+            <input type="radio" id="r6-5" name="r-fasilitas" value="5"><label for="r6-5">★</label>
+            <input type="radio" id="r6-4" name="r-fasilitas" value="4"><label for="r6-4">★</label>
+            <input type="radio" id="r6-3" name="r-fasilitas" value="3"><label for="r6-3">★</label>
+            <input type="radio" id="r6-2" name="r-fasilitas" value="2"><label for="r6-2">★</label>
+            <input type="radio" id="r6-1" name="r-fasilitas" value="1"><label for="r6-1">★</label>
+          </div>
+        </div>
+        <div class="rating-item">
+          <div class="rating-label">Apresiasi & Pengakuan Kerja<small>Penghargaan atas kontribusi, feedback dari atasan</small></div>
+          <div class="stars">
+            <input type="radio" id="r7-5" name="r-apresiasi" value="5"><label for="r7-5">★</label>
+            <input type="radio" id="r7-4" name="r-apresiasi" value="4"><label for="r7-4">★</label>
+            <input type="radio" id="r7-3" name="r-apresiasi" value="3"><label for="r7-3">★</label>
+            <input type="radio" id="r7-2" name="r-apresiasi" value="2"><label for="r7-2">★</label>
+            <input type="radio" id="r7-1" name="r-apresiasi" value="1"><label for="r7-1">★</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────────── -->
+    <!-- SECTION D · PENGALAMAN EVENT -->
+    <!-- ────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">D</span>
+        <span class="section-title">Pengalaman Kerja di Lapangan</span>
+      </div>
+      <p class="section-desc">Khusus untuk kondisi kerja yang relevan dengan industri wedding organizer.</p>
+
+      <div class="scale-legend">
+        <span>1 = Sangat Tidak Setuju</span>
+        <span>5 = Sangat Setuju</span>
+      </div>
+
+      <div class="scale-row">
+        <div class="scale-q">Saya memiliki sumber daya yang cukup untuk menjalankan event dengan baik</div>
+        <div class="scale-inputs">
+          <input type="radio" id="s1-1" name="s-resource" value="1"><label for="s1-1">1</label>
+          <input type="radio" id="s1-2" name="s-resource" value="2"><label for="s1-2">2</label>
+          <input type="radio" id="s1-3" name="s-resource" value="3"><label for="s1-3">3</label>
+          <input type="radio" id="s1-4" name="s-resource" value="4"><label for="s1-4">4</label>
+          <input type="radio" id="s1-5" name="s-resource" value="5"><label for="s1-5">5</label>
+        </div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-q">Jadwal dan beban event terasa realistis dan terencana dengan baik</div>
+        <div class="scale-inputs">
+          <input type="radio" id="s2-1" name="s-jadwal" value="1"><label for="s2-1">1</label>
+          <input type="radio" id="s2-2" name="s-jadwal" value="2"><label for="s2-2">2</label>
+          <input type="radio" id="s2-3" name="s-jadwal" value="3"><label for="s2-3">3</label>
+          <input type="radio" id="s2-4" name="s-jadwal" value="4"><label for="s2-4">4</label>
+          <input type="radio" id="s2-5" name="s-jadwal" value="5"><label for="s2-5">5</label>
+        </div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-q">Koordinasi antar tim dan vendor berjalan dengan lancar</div>
+        <div class="scale-inputs">
+          <input type="radio" id="s3-1" name="s-koordinasi" value="1"><label for="s3-1">1</label>
+          <input type="radio" id="s3-2" name="s-koordinasi" value="2"><label for="s3-2">2</label>
+          <input type="radio" id="s3-3" name="s-koordinasi" value="3"><label for="s3-3">3</label>
+          <input type="radio" id="s3-4" name="s-koordinasi" value="4"><label for="s3-4">4</label>
+          <input type="radio" id="s3-5" name="s-koordinasi" value="5"><label for="s3-5">5</label>
+        </div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-q">Saya merasa didukung saat menghadapi situasi darurat di event</div>
+        <div class="scale-inputs">
+          <input type="radio" id="s4-1" name="s-darurat" value="1"><label for="s4-1">1</label>
+          <input type="radio" id="s4-2" name="s-darurat" value="2"><label for="s4-2">2</label>
+          <input type="radio" id="s4-3" name="s-darurat" value="3"><label for="s4-3">3</label>
+          <input type="radio" id="s4-4" name="s-darurat" value="4"><label for="s4-4">4</label>
+          <input type="radio" id="s4-5" name="s-darurat" value="5"><label for="s4-5">5</label>
+        </div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-q">Weekday off / kompensasi lembur event terasa adil</div>
+        <div class="scale-inputs">
+          <input type="radio" id="s5-1" name="s-lembur" value="1"><label for="s5-1">1</label>
+          <input type="radio" id="s5-2" name="s-lembur" value="2"><label for="s5-2">2</label>
+          <input type="radio" id="s5-3" name="s-lembur" value="3"><label for="s5-3">3</label>
+          <input type="radio" id="s5-4" name="s-lembur" value="4"><label for="s5-4">4</label>
+          <input type="radio" id="s5-5" name="s-lembur" value="5"><label for="s5-5">5</label>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;" class="field">
+        <label>Kendala terbesar yang pernah Anda hadapi selama bekerja di sini</label>
+        <textarea name="kendala" placeholder="Ceritakan situasi atau hambatan yang paling terasa..."></textarea>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────────── -->
+    <!-- SECTION E · HAL TERBAIK & PERBAIKAN -->
+    <!-- ────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">E</span>
+        <span class="section-title">Refleksi & Saran</span>
+      </div>
+
+      <div class="field" style="margin-bottom:16px;">
+        <label>Apa hal terbaik yang Anda rasakan selama bekerja di sini? <span class="req">*</span></label>
+        <textarea name="hal_terbaik" placeholder="Pengalaman, momen, rekan, atau budaya yang paling Anda sukai..." required></textarea>
+      </div>
+
+      <div class="field" style="margin-bottom:16px;">
+        <label>Apa yang sebaiknya kami perbaiki atau ubah? <span class="req">*</span></label>
+        <textarea name="perbaikan" placeholder="Saran jujur Anda untuk perusahaan — sistem, kultur, kebijakan, atau manajemen..." required></textarea>
+      </div>
+
+      <div class="field">
+        <label>Adakah hal yang bisa membuat Anda mempertimbangkan untuk bertahan?</label>
+        <textarea name="retain" placeholder="Misalnya: kenaikan gaji, perubahan posisi, penyesuaian jadwal, dll. (jika tidak ada, tulis 'tidak ada')"></textarea>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────────── -->
+    <!-- SECTION F · REKOMENDASI & PENUTUP -->
+    <!-- ────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">F</span>
+        <span class="section-title">Rekomendasi & Penutup</span>
+      </div>
+
+      <div class="field" style="margin-bottom:20px;">
+        <label>Seberapa besar kemungkinan Anda merekomendasikan perusahaan ini sebagai tempat kerja?</label>
+        <div class="scale-legend" style="margin-top:8px;margin-bottom:6px;">
+          <span>0 = Tidak mungkin sama sekali</span>
+          <span>10 = Sangat mungkin</span>
+        </div>
+        <div class="radio-group">
+          <label><input type="radio" name="nps" value="0"><span>0</span></label>
+          <label><input type="radio" name="nps" value="1"><span>1</span></label>
+          <label><input type="radio" name="nps" value="2"><span>2</span></label>
+          <label><input type="radio" name="nps" value="3"><span>3</span></label>
+          <label><input type="radio" name="nps" value="4"><span>4</span></label>
+          <label><input type="radio" name="nps" value="5"><span>5</span></label>
+          <label><input type="radio" name="nps" value="6"><span>6</span></label>
+          <label><input type="radio" name="nps" value="7"><span>7</span></label>
+          <label><input type="radio" name="nps" value="8"><span>8</span></label>
+          <label><input type="radio" name="nps" value="9"><span>9</span></label>
+          <label><input type="radio" name="nps" value="10"><span>10</span></label>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:20px;">
+        <label>Apakah Anda bersedia untuk kembali bekerja di sini di masa depan?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="kembali"><span>Ya, tentu</span></label>
+          <label><input type="radio" name="kembali"><span>Mungkin, tergantung kondisi</span></label>
+          <label><input type="radio" name="kembali"><span>Tidak</span></label>
+          <label><input type="radio" name="kembali"><span>Tidak tahu</span></label>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:20px;">
+        <label>Apakah ada orang / karyawan lain yang Anda rekomendasikan untuk posisi ini?</label>
+        <input type="text" name="rekomendasi_orang" placeholder="Nama (opsional)">
+      </div>
+
+      <div class="field">
+        <label>Pesan atau kesan terakhir untuk perusahaan</label>
+        <textarea name="pesan_akhir" placeholder="Boleh apa saja — harapan, kesan, atau apresiasi..."></textarea>
+      </div>
+
+      <div class="note">
+        🔒 Seluruh isian dalam formulir ini bersifat <strong>rahasia</strong> dan hanya diakses oleh tim HR. Informasi tidak akan disampaikan kepada atasan langsung Anda tanpa izin.
+      </div>
+
+      <div class="field" style="margin-bottom:20px;">
+        <label>Tanggal Pengisian <span class="req">*</span></label>
+        <input type="date" name="tgl_isi" required>
+      </div>
+
+      <div class="field">
+        <label>Tanda Tangan Digital (nama lengkap sebagai konfirmasi)</label>
+        <input type="text" name="ttd" placeholder="Ketik nama lengkap Anda sebagai tanda tangan">
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-wrap">
+      <button type="submit" class="btn-submit">Kirim Exit Interview</button>
+      <p class="submit-note">Dengan mengisi formulir ini, Anda menyetujui bahwa data digunakan untuk keperluan evaluasi internal perusahaan.</p>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS -->
+  <div id="success-msg">
+    <div class="ico">✦</div>
+    <h2>Terima kasih atas kejujuran Anda</h2>
+    <p>Masukan Anda sangat berharga untuk pertumbuhan perusahaan.<br>Semoga perjalanan karier Anda selanjutnya penuh keberhasilan.</p>
+  </div>
+
+</div>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('exit-form').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
